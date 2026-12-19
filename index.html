@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Doctor MCP Server — debug local logs with Claude/Cursor</title>
+<meta name="description" content="Zero-dependency MCP server + CLI to summarise, search and cluster errors in local log files. Sandboxed, read-only, secrets redacted. $15.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+  h1{font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+  .tag{font-size:1.15rem;color:#94a3b8;margin:0 0 28px}
+  .price{font-size:2rem;font-weight:700}
+  .buy{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;
+       padding:14px 28px;border-radius:10px;font-weight:600;font-size:1.05rem;margin:12px 0 8px}
+  .buy:hover{background:#1d4ed8}
+  .note{color:#94a3b8;font-size:.92rem}
+  h2{margin-top:40px}
+  li{margin:8px 0;line-height:1.55}
+  code{background:#1e293b;padding:2px 6px;border-radius:5px;font-size:.92em}
+  pre{background:#1e293b;padding:16px;border-radius:10px;overflow-x:auto;line-height:1.5}
+  a{color:#60a5fa}
+</style>
+</head>
+<body>
+<main>
+  <h1>🩺 Log Doctor MCP Server</h1>
+  <p class="tag">Let Claude or Cursor debug your log files — without uploading them anywhere.</p>
+
+  <p><span class="price">$15</span> <span class="note">one-time · MIT license · Python 3.8+, zero dependencies</span></p>
+  <a class="buy" href="https://www.paypal.me/FadhlurRahman185/15">Buy with PayPal — $15</a>
+  <p class="note">After paying, download the code from
+     <a href="https://github.com/boyreceipt-beep/log-doctor-mcp-server">GitHub</a>
+     and follow the 2-minute setup in the README.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Summarise</strong> any log: counts by level, time range, top error clusters.</li>
+    <li><strong>Cluster repeated errors</strong> into signatures — user IDs, UUIDs, IPs and paths are folded, so 500 copies of the same failure become one line with a count.</li>
+    <li><strong>Search</strong> by substring or regex, filtered by level and time range, with context entries.</li>
+    <li><strong>Timeline</strong> per minute/hour/day to spot when an incident started.</li>
+    <li><strong>Tail</strong> the last N entries, e.g. the last 20 ERRORs.</li>
+  </ul>
+
+  <h2>Formats understood</h2>
+  <ul>
+    <li>Plain text with ISO timestamps, JSON lines, syslog, Apache/nginx access logs</li>
+    <li>Gzip-rotated logs (<code>app.log.gz</code>) and multi-line stack traces</li>
+  </ul>
+
+  <h2>Private by design</h2>
+  <ul>
+    <li>Logs never leave your machine — no API keys, no network, no telemetry.</li>
+    <li>Read-only and sandboxed to one folder; path traversal and symlink escapes are rejected.</li>
+    <li>API keys, tokens, passwords and e-mails are <strong>redacted</strong> from every result.</li>
+  </ul>
+
+  <h2>Setup</h2>
+  <pre>{
+  "mcpServers": {
+    "log-doctor": {
+      "command": "python3",
+      "args": ["/path/to/log_doctor_mcp_server.py",
+               "--logs-dir", "/path/to/your/logs"]
+    }
+  }
+}</pre>
+  <p>Then ask: <em>“Summarise app.log — what broke?”</em> Also works as a plain CLI with JSON output.</p>
+
+  <p class="note">Seller: Fadhlur Rahman ·
+     <a href="https://github.com/boyreceipt-beep/log-doctor-mcp-server">github.com/boyreceipt-beep/log-doctor-mcp-server</a></p>
+</main>
+</body>
+</html>
